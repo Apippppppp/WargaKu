@@ -6,7 +6,7 @@
           <h1 class="font-heading font-bold text-2xl sm:text-[28px] text-[var(--ink)]">Verifikasi Pembayaran</h1>
           <p class="text-xs text-[var(--muted)] mt-1">{{ scopeStore.selectedScope.label }}</p>
         </div>
-        <button @click="showCashModal = true" class="shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
+        <button @click="showCashModal = true" class="btn btn-primary shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
           Catat tunai
         </button>
       </div>
@@ -45,8 +45,8 @@
                 </td>
                 <td class="px-4 py-3 text-right">
                   <div class="flex items-center justify-end gap-2">
-                    <button @click="rejectPayment(payment)" class="px-3 py-1.5 rounded-lg border border-[var(--danger)] text-[var(--danger)] text-xs font-semibold hover:bg-[var(--danger-bg)] cursor-pointer">Tolak</button>
-                    <button @click="confirmPayment(payment)" class="px-3 py-1.5 rounded-lg bg-[var(--blue)] text-white text-xs font-semibold hover:bg-[var(--blue-d)] cursor-pointer">Konfirmasi</button>
+                    <button @click="rejectPayment(payment)" class="btn btn-outline-danger px-3 py-1.5 rounded-lg border border-[var(--danger)] text-[var(--danger)] text-xs font-semibold hover:bg-[var(--danger-bg)] cursor-pointer">Tolak</button>
+                    <button @click="confirmPayment(payment)" class="btn btn-primary px-3 py-1.5 rounded-lg bg-[var(--blue)] text-white text-xs font-semibold hover:bg-[var(--blue-d)] cursor-pointer">Konfirmasi</button>
                   </div>
                 </td>
               </tr>
@@ -69,8 +69,8 @@
               <span>{{ payment.date }}</span>
             </div>
             <div class="flex gap-2 pt-2 border-t border-[var(--surface-2)]">
-              <button @click="rejectPayment(payment)" class="flex-1 py-2 rounded-lg border border-[var(--danger)] text-[var(--danger)] text-xs font-semibold">Tolak</button>
-              <button @click="confirmPayment(payment)" class="flex-1 py-2 rounded-lg bg-[var(--blue)] text-white text-xs font-semibold">Konfirmasi</button>
+              <button @click="rejectPayment(payment)" class="btn btn-outline-danger flex-1 py-2 rounded-lg border border-[var(--danger)] text-[var(--danger)] text-xs font-semibold">Tolak</button>
+              <button @click="confirmPayment(payment)" class="btn btn-primary flex-1 py-2 rounded-lg bg-[var(--blue)] text-white text-xs font-semibold">Konfirmasi</button>
             </div>
           </div>
         </div>

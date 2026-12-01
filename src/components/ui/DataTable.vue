@@ -10,7 +10,7 @@
           v-model="searchQuery"
           type="text"
           :placeholder="searchPlaceholder"
-          class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[var(--line)] bg-white text-[var(--ink)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--blue)] focus:ring-1 focus:ring-[var(--blue)] transition"
+          class="form-control w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[var(--line)] bg-white text-[var(--ink)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--blue)] focus:ring-1 focus:ring-[var(--blue)] transition"
         />
       </div>
 
@@ -19,7 +19,7 @@
 
     <!-- Desktop Table (>=768px) -->
     <div class="hidden md:block overflow-x-auto rounded-2xl border border-[var(--line)] bg-white">
-      <table class="w-full text-left border-collapse">
+      <table class="table table-hover align-middle mb-0 w-full text-left border-collapse">
         <thead>
           <tr class="bg-[var(--surface-2)] border-b border-[var(--line)]">
             <th

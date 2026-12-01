@@ -1,3 +1,8 @@
+/* Bootstrap dimuat lebih dulu di layer paling bawah.
+   Tailwind menaruh utility-nya di layer `utilities`, sehingga class lama
+   tetap menang dan tampilan tidak bergeser. */
+@layer bootstrap, theme, base, components, utilities;
+@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
 @import "tailwindcss";
 
 @layer base {
@@ -12,6 +17,17 @@
     --blue-d: #1741b3;
     --danger: #b42318;
     --danger-bg: #fdecea;
+
+    /* Bootstrap mengikuti token desain WargaKu */
+    --bs-primary: #1f55e0;
+    --bs-primary-rgb: 31, 85, 224;
+    --bs-body-color: #0c1b3a;
+    --bs-body-bg: #ffffff;
+    --bs-body-font-family: 'Figtree', sans-serif;
+    --bs-border-color: #dbe3f5;
+    --bs-border-radius: .75rem;
+    --bs-link-color: #1f55e0;
+    --bs-link-hover-color: #1741b3;
   }
 
   body {
@@ -45,3 +61,78 @@
   background: var(--line);
   border-radius: 99px;
 }
+
+/* Tema komponen Bootstrap. Ditaruh di layer `components` supaya utility
+   Tailwind yang sudah ada tetap menang dan tampilan tidak berubah. */
+@layer components {
+  .btn-primary {
+    --bs-btn-bg: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue-d);
+    --bs-btn-hover-border-color: var(--blue-d);
+    --bs-btn-active-bg: var(--blue-d);
+    --bs-btn-active-border-color: var(--blue-d);
+    --bs-btn-disabled-bg: var(--blue);
+    --bs-btn-disabled-border-color: var(--blue);
+  }
+
+  .btn-outline-primary {
+    --bs-btn-color: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue);
+    --bs-btn-hover-border-color: var(--blue);
+    --bs-btn-active-bg: var(--blue-d);
+    --bs-btn-active-border-color: var(--blue-d);
+  }
+
+  .btn-outline-secondary {
+    --bs-btn-color: var(--muted);
+    --bs-btn-border-color: var(--line);
+    --bs-btn-hover-bg: var(--surface-2);
+    --bs-btn-hover-border-color: var(--line);
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-active-bg: var(--tint);
+    --bs-btn-active-border-color: var(--line);
+    --bs-btn-active-color: var(--ink);
+  }
+
+  .form-control,
+  .form-select {
+    border-color: var(--line);
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 .2rem rgba(31, 85, 224, .15);
+  }
+
+  .form-check-input:checked {
+    background-color: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .table {
+    --bs-table-color: var(--ink);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--line);
+    --bs-table-hover-bg: var(--surface-2);
+  }
+
+  .badge {
+    font-weight: 600;
+  }
+
+  .nav-link {
+    color: var(--muted);
+  }
+
+  .nav-link.active {
+    color: var(--blue);
+  }
+
+  .modal-content {
+    color: var(--ink);
+  }
+}
+

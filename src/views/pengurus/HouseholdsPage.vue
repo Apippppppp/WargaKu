@@ -6,7 +6,7 @@
           <h1 class="font-heading font-bold text-2xl sm:text-[28px] text-[var(--ink)]">Rumah dan Warga</h1>
           <p class="text-xs text-[var(--muted)] mt-1">{{ scopeStore.selectedScope.label }}</p>
         </div>
-        <button class="shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
+        <button class="btn btn-primary shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
           Tambah rumah
         </button>
       </div>

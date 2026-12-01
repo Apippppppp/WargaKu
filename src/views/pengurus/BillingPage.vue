@@ -6,7 +6,7 @@
           <h1 class="font-heading font-bold text-2xl sm:text-[28px] text-[var(--ink)]">Iuran dan Tagihan</h1>
           <p class="text-xs text-[var(--muted)] mt-1">{{ scopeStore.selectedScope.label }}</p>
         </div>
-        <button @click="showFeeModal = true" class="shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
+        <button @click="showFeeModal = true" class="btn btn-primary shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
           Pengaturan jenis iuran
         </button>
       </div>
@@ -48,8 +48,8 @@
 
     <!-- Fee Settings Modal -->
     <Teleport to="body">
-      <div v-if="showFeeModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" @click.self="showFeeModal = false">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl max-h-[80vh] overflow-y-auto">
+      <div v-if="showFeeModal" class="modal d-block fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" @click.self="showFeeModal = false">
+        <div class="modal-content border-0 bg-white rounded-2xl max-w-md w-full p-5 shadow-xl max-h-[80vh] overflow-y-auto">
           <h3 class="font-heading font-bold text-base text-[var(--ink)] mb-4">Pengaturan Jenis Iuran</h3>
           <div class="space-y-3 mb-4">
             <div v-for="(fee, idx) in feeTypes" :key="idx" class="p-3 rounded-xl border border-[var(--line)]">
@@ -58,15 +58,15 @@
                 <span class="text-[10px] text-[var(--muted)]">{{ fee.category }}</span>
               </div>
               <div class="flex gap-2">
-                <input v-model="fee.amount" type="number" class="flex-1 text-sm p-2 rounded-lg border border-[var(--line)]" />
-                <input v-model="fee.dueDate" type="number" class="w-16 text-sm p-2 rounded-lg border border-[var(--line)]" placeholder="Tgl" />
+                <input v-model="fee.amount" type="number" class="form-control flex-1 text-sm p-2 rounded-lg border border-[var(--line)]" />
+                <input v-model="fee.dueDate" type="number" class="form-control w-16 text-sm p-2 rounded-lg border border-[var(--line)]" placeholder="Tgl" />
               </div>
             </div>
           </div>
           <p class="text-[10px] text-[var(--muted)] mb-4">Perubahan berlaku untuk tagihan berikutnya.</p>
           <div class="flex gap-2">
-            <button @click="showFeeModal = false" class="flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
-            <button @click="saveFees" class="flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold">Simpan</button>
+            <button @click="showFeeModal = false" class="btn btn-outline-secondary flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
+            <button @click="saveFees" class="btn btn-primary flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold">Simpan</button>
           </div>
         </div>
       </div>

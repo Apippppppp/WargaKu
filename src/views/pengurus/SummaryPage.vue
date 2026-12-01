@@ -8,7 +8,7 @@
           </h1>
           <p class="text-xs text-[var(--muted)] mt-1">Dashboard pengelolaan {{ authStore.currentUser.roleLabel }}</p>
         </div>
-        <button @click="showIssueBillModal = true" class="shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
+        <button @click="showIssueBillModal = true" class="btn btn-primary shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
           Terbitkan tagihan
         </button>
       </div>
@@ -109,14 +109,14 @@
 
     <!-- Issue Bill Modal -->
     <Teleport to="body">
-      <div v-if="showIssueBillModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" @click.self="showIssueBillModal = false">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
+      <div v-if="showIssueBillModal" class="modal d-block fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" @click.self="showIssueBillModal = false">
+        <div class="modal-content border-0 bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
           <h3 class="font-heading font-bold text-base text-[var(--ink)] mb-1">Terbitkan Tagihan Baru</h3>
           <p class="text-xs text-[var(--muted)] mb-4">Pilih jenis iuran dan periode.</p>
           <div class="space-y-3 mb-4">
             <div>
               <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Jenis Iuran</label>
-              <select v-model="issueBillForm.feeType" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]">
+              <select v-model="issueBillForm.feeType" class="form-select w-full text-sm p-2.5 rounded-xl border border-[var(--line)]">
                 <option value="Keamanan">Keamanan</option>
                 <option value="Kebersihan">Kebersihan</option>
                 <option value="Kas RT">Kas RT</option>
@@ -124,7 +124,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Periode</label>
-              <select v-model="issueBillForm.period" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]">
+              <select v-model="issueBillForm.period" class="form-select w-full text-sm p-2.5 rounded-xl border border-[var(--line)]">
                 <option v-for="p in scopeStore.availablePeriods" :key="p" :value="p">{{ p }}</option>
               </select>
             </div>
@@ -134,8 +134,8 @@
             <div class="text-[var(--muted)]">2 rumah dilewati (sudah ada tagihan).</div>
           </div>
           <div class="flex gap-2">
-            <button @click="showIssueBillModal = false" class="flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
-            <button @click="issueBill" class="flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold">Terbitkan</button>
+            <button @click="showIssueBillModal = false" class="btn btn-outline-secondary flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
+            <button @click="issueBill" class="btn btn-primary flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold">Terbitkan</button>
           </div>
         </div>
       </div>

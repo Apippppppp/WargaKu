@@ -1,6 +1,6 @@
 <template>
   <div
-    class="px-4 py-3 rounded-xl border flex items-start gap-3"
+    class="alert mb-0 px-4 py-3 rounded-xl border flex items-start gap-3"
     :class="[variant === 'info' ? 'bg-[var(--tint)] border-[var(--line)] text-[var(--blue)]' : variant === 'warning' ? 'bg-amber-50 border-amber-200 text-amber-800' : variant === 'danger' ? 'bg-[var(--danger-bg)] border-red-200 text-[var(--danger)]' : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink)]']"
   >
     <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

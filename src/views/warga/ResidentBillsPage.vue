@@ -36,8 +36,8 @@
 
     <!-- Payment Modal (Same as Home) -->
     <Teleport to="body">
-      <div v-if="showPaymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" @click.self="showPaymentModal = false">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
+      <div v-if="showPaymentModal" class="modal d-block fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" @click.self="showPaymentModal = false">
+        <div class="modal-content border-0 bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
           <h3 class="font-heading font-bold text-base text-[var(--ink)] mb-1">Bayar Tagihan</h3>
           <p class="text-xs text-[var(--muted)] mb-4">{{ selectedBill?.title }}</p>
 
@@ -55,7 +55,7 @@
           <div class="space-y-3 mb-4">
             <div>
               <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Metode pembayaran</label>
-              <select v-model="paymentMethod" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)]">
+              <select v-model="paymentMethod" class="form-select w-full text-sm p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)]">
                 <option value="online">Online (Simulasi)</option>
                 <option value="tunai">Tunai (via Bendahara)</option>
                 <option value="transfer">Transfer (via Bendahara)</option>
@@ -63,7 +63,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Nominal</label>
-              <input v-model.number="paymentAmount" type="number" :max="selectedBill?.remainingAmount" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)]" />
+              <input v-model.number="paymentAmount" type="number" :max="selectedBill?.remainingAmount" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)]" />
             </div>
           </div>
 
@@ -72,8 +72,8 @@
           </Banner>
 
           <div class="flex gap-2">
-            <button @click="showPaymentModal = false" class="flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
-            <button @click="submitPayment" :disabled="!paymentAmount || paymentAmount <= 0" class="flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold disabled:opacity-50">Kirim</button>
+            <button @click="showPaymentModal = false" class="btn btn-outline-secondary flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
+            <button @click="submitPayment" :disabled="!paymentAmount || paymentAmount <= 0" class="btn btn-primary flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold disabled:opacity-50">Kirim</button>
           </div>
         </div>
       </div>

@@ -34,7 +34,7 @@
                 <td class="px-4 py-3 text-sm text-[var(--ink)]">{{ env.applicant }}</td>
                 <td class="px-4 py-3 text-sm text-[var(--muted)]">{{ env.submittedDate }}</td>
                 <td class="px-4 py-3 text-right">
-                  <button @click="openDetail(env)" class="px-3 py-1.5 rounded-lg bg-[var(--blue)] text-white text-xs font-semibold cursor-pointer">Tinjau</button>
+                  <button @click="openDetail(env)" class="btn btn-primary px-3 py-1.5 rounded-lg bg-[var(--blue)] text-white text-xs font-semibold cursor-pointer">Tinjau</button>
                 </td>
               </tr>
             </tbody>
@@ -51,7 +51,7 @@
               </div>
             </div>
             <div class="text-xs text-[var(--muted)] mb-3">Pemohon: {{ env.applicant }} • {{ env.submittedDate }}</div>
-            <button @click="openDetail(env)" class="w-full py-2 rounded-lg bg-[var(--blue)] text-white text-xs font-semibold">Tinjau</button>
+            <button @click="openDetail(env)" class="btn btn-primary w-full py-2 rounded-lg bg-[var(--blue)] text-white text-xs font-semibold">Tinjau</button>
           </div>
         </div>
       </div>

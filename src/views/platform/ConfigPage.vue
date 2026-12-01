@@ -11,11 +11,11 @@
         <div class="space-y-4">
           <div>
             <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Nama Platform</label>
-            <input v-model="config.platformName" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model="config.platformName" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Email Kontak</label>
-            <input v-model="config.contactEmail" type="email" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model="config.contactEmail" type="email" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
           </div>
         </div>
       </section>
@@ -34,12 +34,12 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Biaya Admin (%)</label>
-            <input v-model.number="config.adminFee" type="number" class="w-24 text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model.number="config.adminFee" type="number" class="form-control w-24 text-sm p-2.5 rounded-xl border border-[var(--line)]" />
           </div>
         </div>
       </section>
 
-      <button @click="saveConfig" class="px-6 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
+      <button @click="saveConfig" class="btn btn-primary px-6 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
         Simpan Perubahan
       </button>
     </div>

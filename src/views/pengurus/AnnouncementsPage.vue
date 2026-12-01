@@ -6,7 +6,7 @@
           <h1 class="font-heading font-bold text-2xl sm:text-[28px] text-[var(--ink)]">Pengumuman</h1>
           <p class="text-xs text-[var(--muted)] mt-1">{{ scopeStore.selectedScope.label }}</p>
         </div>
-        <button @click="showAnnouncementModal = true" class="shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
+        <button @click="showAnnouncementModal = true" class="btn btn-primary shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
           Buat pengumuman
         </button>
       </div>
@@ -33,22 +33,22 @@
 
     <!-- Create Modal -->
     <Teleport to="body">
-      <div v-if="showAnnouncementModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" @click.self="showAnnouncementModal = false">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
+      <div v-if="showAnnouncementModal" class="modal d-block fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" @click.self="showAnnouncementModal = false">
+        <div class="modal-content border-0 bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
           <h3 class="font-heading font-bold text-base text-[var(--ink)] mb-4">Buat Pengumuman</h3>
           <div class="space-y-3 mb-4">
-            <input v-model="form.title" placeholder="Judul" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
-            <input v-model="form.location" placeholder="Lokasi (opsional)" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
-            <input v-model="form.date" type="date" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
-            <select v-model="form.category" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]">
+            <input v-model="form.title" placeholder="Judul" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model="form.location" placeholder="Lokasi (opsional)" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model="form.date" type="date" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <select v-model="form.category" class="form-select w-full text-sm p-2.5 rounded-xl border border-[var(--line)]">
               <option value="Informasi">Informasi</option>
               <option value="Undangan">Undangan</option>
               <option value="Peringatan">Peringatan</option>
             </select>
           </div>
           <div class="flex gap-2">
-            <button @click="showAnnouncementModal = false" class="flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
-            <button @click="createAnnouncement" class="flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold">Publikasi</button>
+            <button @click="showAnnouncementModal = false" class="btn btn-outline-secondary flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
+            <button @click="createAnnouncement" class="btn btn-primary flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold">Publikasi</button>
           </div>
         </div>
       </div>

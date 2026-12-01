@@ -6,7 +6,7 @@
           <h1 class="font-heading font-bold text-2xl sm:text-[28px] text-[var(--ink)]">Daftar Kegiatan</h1>
           <p class="text-xs text-[var(--muted)] mt-1">{{ scopeStore.selectedScope.label }}</p>
         </div>
-        <button @click="showActivityModal = true" class="shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
+        <button @click="showActivityModal = true" class="btn btn-primary shrink-0 px-4 py-2.5 rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-d)] text-white text-xs font-semibold shadow-sm cursor-pointer">
           Tambah kegiatan
         </button>
       </div>
@@ -39,18 +39,18 @@
     </div>
 
     <Teleport to="body">
-      <div v-if="showActivityModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" @click.self="showActivityModal = false">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
+      <div v-if="showActivityModal" class="modal d-block fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" @click.self="showActivityModal = false">
+        <div class="modal-content border-0 bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
           <h3 class="font-heading font-bold text-base text-[var(--ink)] mb-4">Tambah Kegiatan</h3>
           <div class="space-y-3 mb-4">
-            <input v-model="form.name" placeholder="Nama kegiatan" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
-            <input v-model="form.schedule" placeholder="Jadwal" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
-            <input v-model="form.location" placeholder="Lokasi" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
-            <input v-model="form.pic" placeholder="Penanggung Jawab" class="w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model="form.name" placeholder="Nama kegiatan" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model="form.schedule" placeholder="Jadwal" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model="form.location" placeholder="Lokasi" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model="form.pic" placeholder="Penanggung Jawab" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
           </div>
           <div class="flex gap-2">
-            <button @click="showActivityModal = false" class="flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
-            <button @click="createActivity" class="flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold">Simpan</button>
+            <button @click="showActivityModal = false" class="btn btn-outline-secondary flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
+            <button @click="createActivity" class="btn btn-primary flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold">Simpan</button>
           </div>
         </div>
       </div>

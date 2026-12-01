@@ -52,7 +52,7 @@
         </div>
 
         <!-- Page Content -->
-        <div class="p-4 sm:p-6 lg:p-8">
+        <div class="container-fluid p-4 sm:p-6 lg:p-8">
           <div class="max-w-[1200px] mx-auto">
             <slot></slot>
           </div>
@@ -62,8 +62,8 @@
 
     <!-- Mobile Role Switcher Modal -->
     <Teleport to="body">
-      <div v-if="showRoleSwitcher" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/40" @click.self="showRoleSwitcher = false">
-        <div class="bg-white rounded-t-2xl sm:rounded-2xl w-full max-w-sm p-4 shadow-xl">
+      <div v-if="showRoleSwitcher" class="modal d-block fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" @click.self="showRoleSwitcher = false">
+        <div class="modal-content border-0 bg-white rounded-t-2xl sm:rounded-2xl w-full max-w-sm p-4 shadow-xl">
           <h3 class="text-sm font-bold text-[var(--ink)] mb-3 px-2">Ganti Peran (Demo)</h3>
           <div class="space-y-1">
             <button

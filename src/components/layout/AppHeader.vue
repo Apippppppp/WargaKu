@@ -1,5 +1,5 @@
 <template>
-  <header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-[var(--line)] z-40 px-4 sm:px-6">
+  <header class="navbar fixed top-0 left-0 right-0 h-16 bg-white border-b border-[var(--line)] z-40 px-4 sm:px-6">
     <div class="h-full w-full flex items-center justify-between gap-4">
       <!-- Toggle Button -->
       <button 
@@ -136,6 +136,7 @@ function switchRole(userId) {
 }
 
 function logout() {
+  authStore.logout();
   router.push('/login');
 }
 </script>
