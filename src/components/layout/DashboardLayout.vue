@@ -95,10 +95,11 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 import { useScopeStore } from '@/stores/scope';
+import { useDataStore } from '@/stores/data';
 import AppHeader from './AppHeader.vue';
 import AppSidebar from './AppSidebar.vue';
 import ScopeSwitcher from '@/components/common/ScopeSwitcher.vue';
@@ -107,17 +108,36 @@ import Toast from '@/components/common/Toast.vue';
 const router = useRouter();
 const authStore = useAuthStore();
 const scopeStore = useScopeStore();
+const dataStore = useDataStore();
 
 const sidebarCollapsed = ref(false);
 const showRoleSwitcher = ref(false);
 const periodOpen = ref(false);
 const toastRef = ref(null);
 
-function switchRole(userId) {
-  authStore.switchUserRole(userId);
-  router.push(authStore.getDashboardPath());
+async function switchRole(userId) {
   showRoleSwitcher.value = false;
+  try {
+    dataStore.reset();
+    await authStore.switchUserRole(userId);
+    router.push(authStore.getDashboardPath());
+  } catch {
+    router.push('/login');
+  }
 }
+
+// Ambil data dari Laravel saat halaman dibuka, dan ulangi bila akun, RT, atau periode berganti.
+onMounted(() => dataStore.refresh());
+watch(
+  () => [authStore.currentUser?.id, scopeStore.selectedScope?.id, scopeStore.selectedPeriod],
+  ([uid, sid, period], [ouid, osid, operiod]) => {
+    if (osid === null && uid === ouid && period === operiod) return; // pemilihan RT awal oleh refresh pertama
+    dataStore.refresh();
+  }
+);
+watch(() => dataStore.error, (msg) => {
+  if (msg) toastRef.value?.showToast?.(msg, 'error');
+});
 
 defineExpose({ toast: toastRef });
 </script>

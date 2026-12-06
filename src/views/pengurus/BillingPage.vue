@@ -75,7 +75,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { useScopeStore } from '@/stores/scope';
 import { useDataStore } from '@/stores/data';
 import DashboardLayout from '@/components/layout/DashboardLayout.vue';
@@ -88,11 +88,9 @@ const dataStore = useDataStore();
 const layoutRef = ref(null);
 
 const showFeeModal = ref(false);
-const feeTypes = ref([
-  { name: 'Iuran Keamanan', category: 'Rutin', amount: 100000, period: 'Bulanan', dueDate: 10 },
-  { name: 'Iuran Sampah', category: 'Rutin', amount: 25000, period: 'Bulanan', dueDate: 15 },
-  { name: 'Kas RT', category: 'Rutin', amount: 50000, period: 'Bulanan', dueDate: 5 },
-]);
+// Salinan lokal dari data server, supaya perubahan di modal baru tersimpan saat tombol Simpan ditekan.
+const feeTypes = ref([]);
+watch(() => dataStore.feeTypes, (v) => { feeTypes.value = v.map((f) => ({ ...f })); }, { immediate: true });
 
 const columns = [
   { key: 'title', label: 'Tagihan' },
@@ -102,8 +100,13 @@ const columns = [
   { key: 'status', label: 'Status', type: 'status' },
 ];
 
-function saveFees() {
-  showFeeModal.value = false;
-  layoutRef.value?.toast?.showToast?.('Pengaturan iuran disimpan');
+async function saveFees() {
+  try {
+    await dataStore.saveFeeTypes(feeTypes.value);
+    showFeeModal.value = false;
+    layoutRef.value?.toast?.showToast?.('Pengaturan iuran disimpan');
+  } catch (e) {
+    layoutRef.value?.toast?.showToast?.(e.message, 'error');
+  }
 }
 </script>

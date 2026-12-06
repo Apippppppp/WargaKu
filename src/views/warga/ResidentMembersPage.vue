@@ -1,5 +1,5 @@
 <template>
-  <DashboardLayout>
+  <DashboardLayout ref="layoutRef">
     <div class="mb-6">
       <div class="flex items-center justify-between gap-4 flex-wrap">
         <div>
@@ -18,40 +18,20 @@
 
     <!-- Members List -->
     <div class="bg-white rounded-2xl border border-[var(--line)] divide-y divide-[var(--line)]">
-      <!-- Kepala Keluarga -->
-      <div class="p-4 flex items-center gap-4">
-        <div class="w-12 h-12 rounded-full bg-[var(--blue)] text-white flex items-center justify-center font-bold text-lg shrink-0">
-          {{ authStore.currentUser.name.charAt(0) }}
+      <div v-for="m in dataStore.members" :key="m.id" class="p-4 flex items-center gap-4">
+        <div
+          :class="m.relation === 'Kepala Keluarga' ? 'bg-[var(--blue)] text-white' : 'bg-[var(--surface-2)] text-[var(--ink)]'"
+          class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shrink-0"
+        >
+          {{ m.name.charAt(0) }}
         </div>
         <div class="flex-1 min-w-0">
-          <div class="font-semibold text-[var(--ink)]">{{ authStore.currentUser.name }}</div>
-          <div class="text-xs text-[var(--muted)]">Kepala Keluarga</div>
+          <div class="font-semibold text-[var(--ink)]">{{ m.name }}</div>
+          <div class="text-xs text-[var(--muted)]">{{ m.relation }}</div>
         </div>
-        <StatusChip status="ACTIVE" />
+        <StatusChip :status="m.status" />
       </div>
-
-      <!-- Anggota (Mock data for demo) -->
-      <div class="p-4 flex items-center gap-4">
-        <div class="w-12 h-12 rounded-full bg-[var(--surface-2)] text-[var(--ink)] flex items-center justify-center font-bold text-lg shrink-0">
-          A
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="font-semibold text-[var(--ink)]">Ani Budiati</div>
-          <div class="text-xs text-[var(--muted)]">Istri</div>
-        </div>
-        <StatusChip status="ACTIVE" />
-      </div>
-
-      <div class="p-4 flex items-center gap-4">
-        <div class="w-12 h-12 rounded-full bg-[var(--surface-2)] text-[var(--ink)] flex items-center justify-center font-bold text-lg shrink-0">
-          B
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="font-semibold text-[var(--ink)]">Bagus Prasetyo</div>
-          <div class="text-xs text-[var(--muted)]">Anak</div>
-        </div>
-        <StatusChip status="INVITED" />
-      </div>
+      <div v-if="!dataStore.members.length" class="p-6 text-center text-xs text-[var(--muted)]">Belum ada data anggota.</div>
     </div>
 
     <!-- Invite Modal -->
@@ -77,17 +57,26 @@
 <script setup>
 import { ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
+import { useDataStore } from '@/stores/data';
 import DashboardLayout from '@/components/layout/DashboardLayout.vue';
 import StatusChip from '@/components/common/StatusChip.vue';
 
 const authStore = useAuthStore();
+const dataStore = useDataStore();
+const layoutRef = ref(null);
 const showInvite = ref(false);
 const email = ref('');
 const name = ref('');
 
-function sendInvite() {
-  showInvite.value = false;
-  email.value = '';
-  name.value = '';
+async function sendInvite() {
+  try {
+    await dataStore.inviteMember({ name: name.value, email: email.value });
+    showInvite.value = false;
+    layoutRef.value?.toast?.showToast?.('Undangan dicatat untuk ' + email.value);
+    email.value = '';
+    name.value = '';
+  } catch (e) {
+    layoutRef.value?.toast?.showToast?.(e.message, 'error');
+  }
 }
 </script>

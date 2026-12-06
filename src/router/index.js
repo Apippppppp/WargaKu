@@ -170,33 +170,22 @@ const router = createRouter({
   routes,
 });
 
-// Route Guard
-router.beforeEach((to, from, next) => {
+// Route Guard: sesi dipulihkan dari server (cookie Laravel) sebelum rute diperiksa
+router.beforeEach(async (to) => {
   const authStore = useAuthStore();
-  
-  // Allow login page
+  await authStore.init();
+
   if (to.path === '/login') {
-    next();
-    return;
+    return authStore.currentUser ? authStore.getDashboardPath() : true;
   }
-  
-  // Check if user has a role
-  if (!authStore.currentUser) {
-    next('/login');
-    return;
-  }
-  
-  // Check role permission
-  const userRole = authStore.currentUser.role;
+
+  if (!authStore.currentUser) return '/login';
+
   const allowedRoles = to.meta?.roles || [];
-  
-  if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
-    // Redirect to user's dashboard
-    next(authStore.getDashboardPath());
-    return;
+  if (allowedRoles.length > 0 && !allowedRoles.includes(authStore.currentUser.role)) {
+    return authStore.getDashboardPath();
   }
-  
-  next();
+  return true;
 });
 
 export default router;

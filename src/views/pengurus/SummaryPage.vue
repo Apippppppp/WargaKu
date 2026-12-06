@@ -130,8 +130,8 @@
             </div>
           </div>
           <div class="bg-[var(--surface-2)] rounded-xl p-3 mb-4 text-xs">
-            <div class="text-[var(--muted)]">Akan diterbitkan ke 48 rumah.</div>
-            <div class="text-[var(--muted)]">2 rumah dilewati (sudah ada tagihan).</div>
+            <div class="text-[var(--muted)]">Akan diterbitkan ke {{ activeHouses }} rumah aktif.</div>
+            <div class="text-[var(--muted)]">Rumah yang sudah punya tagihan serupa akan dilewati.</div>
           </div>
           <div class="flex gap-2">
             <button @click="showIssueBillModal = false" class="btn btn-outline-secondary flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
@@ -177,16 +177,16 @@ const totalArrearsAmount = computed(() => householdsWithArrears.value.reduce((su
 
 const draftAnnouncements = computed(() => dataStore.announcements.filter(a => a.status === 'Draft'));
 
-const rtRecap = ref([
-  { rt: 'RT 01', houses: 42, issued: 840000, received: 620000, arrears: 220000 },
-  { rt: 'RT 02', houses: 38, issued: 760000, received: 510000, arrears: 250000 },
-  { rt: 'RT 03', houses: 48, issued: 960000, received: 720000, arrears: 240000 },
-  { rt: 'RT 04', houses: 35, issued: 700000, received: 525000, arrears: 175000 },
-]);
+const rtRecap = computed(() => dataStore.rtRecap);
 
-function issueBill() {
-  dataStore.generateBills(issueBillForm.value);
-  showIssueBillModal.value = false;
-  layoutRef.value?.toast?.showToast?.('Tagihan berhasil diterbitkan ke 48 rumah');
+async function issueBill() {
+  try {
+    const res = await dataStore.generateBills(issueBillForm.value);
+    showIssueBillModal.value = false;
+    const skipped = res.skipped ? ` (${res.skipped} rumah dilewati, sudah ada tagihan)` : '';
+    layoutRef.value?.toast?.showToast?.(`Tagihan berhasil diterbitkan ke ${res.issued} rumah${skipped}`);
+  } catch (e) {
+    layoutRef.value?.toast?.showToast?.(e.message, 'error');
+  }
 }
 </script>

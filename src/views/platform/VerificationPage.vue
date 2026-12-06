@@ -139,11 +139,15 @@ function openDetail(env) {
   showDrawer.value = true;
 }
 
-function approveEnv() {
+async function approveEnv() {
   if (selectedEnv.value) {
-    dataStore.verifyEnvironment(selectedEnv.value.id, 'VERIFIED');
-    showDrawer.value = false;
-    layoutRef.value?.toast?.showToast?.('Lingkungan berhasil diverifikasi');
+    try {
+      await dataStore.verifyEnvironment(selectedEnv.value.id, 'VERIFIED');
+      showDrawer.value = false;
+      layoutRef.value?.toast?.showToast?.('Lingkungan berhasil diverifikasi');
+    } catch (e) {
+      layoutRef.value?.toast?.showToast?.(e.message, 'error');
+    }
   }
 }
 
@@ -152,10 +156,14 @@ function rejectEnv() {
   showRejectDialog.value = true;
 }
 
-function handleReject(reason) {
+async function handleReject(reason) {
   if (selectedEnv.value && reason) {
-    dataStore.verifyEnvironment(selectedEnv.value.id, 'REJECTED', reason);
-    layoutRef.value?.toast?.showToast?.('Pendaftaran ditolak');
+    try {
+      await dataStore.verifyEnvironment(selectedEnv.value.id, 'REJECTED', reason);
+      layoutRef.value?.toast?.showToast?.('Pendaftaran ditolak');
+    } catch (e) {
+      layoutRef.value?.toast?.showToast?.(e.message, 'error');
+    }
   }
   showRejectDialog.value = false;
   selectedEnv.value = null;

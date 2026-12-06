@@ -44,7 +44,7 @@
           <h3 class="font-heading font-bold text-base text-[var(--ink)] mb-4">Tambah Kegiatan</h3>
           <div class="space-y-3 mb-4">
             <input v-model="form.name" placeholder="Nama kegiatan" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
-            <input v-model="form.schedule" placeholder="Jadwal" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+            <input v-model="form.startAt" type="datetime-local" placeholder="Jadwal" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
             <input v-model="form.location" placeholder="Lokasi" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
             <input v-model="form.pic" placeholder="Penanggung Jawab" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
           </div>
@@ -69,12 +69,16 @@ const dataStore = useDataStore();
 const layoutRef = ref(null);
 
 const showActivityModal = ref(false);
-const form = ref({ name: '', schedule: '', location: '', pic: '' });
+const form = ref({ name: '', startAt: '', location: '', pic: '' });
 
-function createActivity() {
-  dataStore.activities.unshift({ id: `act_${Date.now()}`, ...form.value });
-  showActivityModal.value = false;
-  layoutRef.value?.toast?.showToast?.(' Kegiatan berhasil ditambahkan');
-  form.value = { name: '', schedule: '', location: '', pic: '' };
+async function createActivity() {
+  try {
+    await dataStore.createActivity(form.value);
+    showActivityModal.value = false;
+    layoutRef.value?.toast?.showToast?.('Kegiatan berhasil ditambahkan');
+    form.value = { name: '', startAt: '', location: '', pic: '' };
+  } catch (e) {
+    layoutRef.value?.toast?.showToast?.(e.message, 'error');
+  }
 }
 </script>

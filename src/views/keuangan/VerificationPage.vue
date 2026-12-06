@@ -106,6 +106,27 @@
     </section>
 
     <!-- Reject Dialog -->
+    <!-- Catat tunai -->
+    <Teleport to="body">
+      <div v-if="showCashModal" class="modal d-block fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" @click.self="showCashModal = false">
+        <div class="modal-content border-0 bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
+          <h3 class="font-heading font-bold text-base text-[var(--ink)] mb-1">Catat pembayaran tunai</h3>
+          <p class="text-xs text-[var(--muted)] mb-4">Pembayaran langsung berstatus terkonfirmasi.</p>
+          <div class="space-y-3 mb-4">
+            <select v-model="cashForm.billId" @change="onCashBillChange" class="form-select w-full text-sm p-2.5 rounded-xl border border-[var(--line)]">
+              <option :value="null" disabled>Pilih tagihan</option>
+              <option v-for="b in payableBills" :key="b.id" :value="b.id">{{ b.houseNo }} · {{ b.title }} (sisa {{ rupiah(b.remainingAmount) }})</option>
+            </select>
+            <input v-model.number="cashForm.amount" type="number" min="1" placeholder="Nominal" class="form-control w-full text-sm p-2.5 rounded-xl border border-[var(--line)]" />
+          </div>
+          <div class="flex gap-2">
+            <button @click="showCashModal = false" class="btn btn-outline-secondary flex-1 py-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]">Batal</button>
+            <button @click="saveCash" :disabled="!cashForm.billId || !(cashForm.amount > 0)" class="btn btn-primary flex-1 py-2.5 rounded-xl bg-[var(--blue)] text-white text-xs font-semibold">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+
     <ConfirmDialog
       :show="showRejectDialog"
       title="Tolak Pembayaran"
@@ -120,7 +141,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useScopeStore } from '@/stores/scope';
 import { useDataStore } from '@/stores/data';
 import DashboardLayout from '@/components/layout/DashboardLayout.vue';
@@ -135,9 +156,33 @@ const showCashModal = ref(false);
 const showRejectDialog = ref(false);
 const selectedPayment = ref(null);
 
-function confirmPayment(payment) {
-  dataStore.confirmPayment(payment.id);
-  layoutRef.value?.toast?.showToast?.('Pembayaran dikonfirmasi');
+const cashForm = ref({ billId: null, amount: null });
+const payableBills = computed(() => dataStore.bills.filter((b) => ['UNPAID', 'PARTIALLY_PAID', 'OVERDUE'].includes(b.status)));
+const rupiah = (n) => 'Rp' + new Intl.NumberFormat('id-ID').format(n || 0);
+
+function onCashBillChange() {
+  const b = payableBills.value.find((x) => x.id === cashForm.value.billId);
+  cashForm.value.amount = b ? b.remainingAmount : null;
+}
+
+async function saveCash() {
+  try {
+    await dataStore.recordCashPayment({ billId: cashForm.value.billId, amount: cashForm.value.amount });
+    showCashModal.value = false;
+    cashForm.value = { billId: null, amount: null };
+    layoutRef.value?.toast?.showToast?.('Pembayaran tunai dicatat');
+  } catch (e) {
+    layoutRef.value?.toast?.showToast?.(e.message, 'error');
+  }
+}
+
+async function confirmPayment(payment) {
+  try {
+    await dataStore.confirmPayment(payment.id);
+    layoutRef.value?.toast?.showToast?.('Pembayaran dikonfirmasi');
+  } catch (e) {
+    layoutRef.value?.toast?.showToast?.(e.message, 'error');
+  }
 }
 
 function rejectPayment(payment) {
@@ -145,10 +190,14 @@ function rejectPayment(payment) {
   showRejectDialog.value = true;
 }
 
-function handleReject(reason) {
+async function handleReject(reason) {
   if (selectedPayment.value && reason) {
-    dataStore.rejectPayment(selectedPayment.value.id, reason);
-    layoutRef.value?.toast?.showToast?.('Pembayaran ditolak');
+    try {
+      await dataStore.rejectPayment(selectedPayment.value.id, reason);
+      layoutRef.value?.toast?.showToast?.('Pembayaran ditolak');
+    } catch (e) {
+      layoutRef.value?.toast?.showToast?.(e.message, 'error');
+    }
   }
   showRejectDialog.value = false;
   selectedPayment.value = null;

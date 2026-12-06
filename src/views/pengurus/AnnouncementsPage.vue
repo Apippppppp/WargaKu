@@ -69,17 +69,14 @@ const layoutRef = ref(null);
 const showAnnouncementModal = ref(false);
 const form = ref({ title: '', location: '', date: '', category: 'Informasi' });
 
-function createAnnouncement() {
-  dataStore.announcements.unshift({
-    id: `ann_${Date.now()}`,
-    title: form.value.title,
-    location: form.value.location,
-    date: new Date(form.value.date).toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }),
-    category: form.value.category,
-    status: 'Published',
-  });
-  showAnnouncementModal.value = false;
-  layoutRef.value?.toast?.showToast?.('Pengumuman berhasil dipublikasi');
-  form.value = { title: '', location: '', date: '', category: 'Informasi' };
+async function createAnnouncement() {
+  try {
+    await dataStore.createAnnouncement(form.value);
+    showAnnouncementModal.value = false;
+    layoutRef.value?.toast?.showToast?.('Pengumuman berhasil dipublikasi');
+    form.value = { title: '', location: '', date: '', category: 'Informasi' };
+  } catch (e) {
+    layoutRef.value?.toast?.showToast?.(e.message, 'error');
+  }
 }
 </script>

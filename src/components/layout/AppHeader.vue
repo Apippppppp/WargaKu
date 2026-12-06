@@ -113,12 +113,14 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useScopeStore } from '@/stores/scope';
 import { useAuthStore } from '@/stores/auth';
+import { useDataStore } from '@/stores/data';
 
 const emit = defineEmits(['toggle-sidebar']);
 
 const router = useRouter();
 const scopeStore = useScopeStore();
 const authStore = useAuthStore();
+const dataStore = useDataStore();
 
 const periodOpen = ref(false);
 const roleOpen = ref(false);
@@ -129,14 +131,23 @@ function selectPeriod(p) {
   periodOpen.value = false;
 }
 
-function switchRole(userId) {
-  authStore.switchUserRole(userId);
-  router.push(authStore.getDashboardPath());
+async function switchRole(userId) {
   roleOpen.value = false;
+  try {
+    dataStore.reset();
+    await authStore.switchUserRole(userId);
+    router.push(authStore.getDashboardPath());
+  } catch {
+    router.push('/login');
+  }
 }
 
-function logout() {
-  authStore.logout();
-  router.push('/login');
+async function logout() {
+  try {
+    await authStore.logout();
+  } finally {
+    dataStore.reset();
+    router.push('/login');
+  }
 }
 </script>

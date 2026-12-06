@@ -129,11 +129,15 @@ function openPaymentModal(bill) {
   showPaymentModal.value = true;
 }
 
-function submitPayment() {
+async function submitPayment() {
   if (selectedBill.value && paymentAmount.value > 0) {
-    dataStore.submitResidentPayment({ billId: selectedBill.value.id, amount: paymentAmount.value, method: paymentMethod.value });
-    showPaymentModal.value = false;
-    layoutRef.value?.toast?.showToast?.('Pembayaran berhasil dikirim untuk verifikasi');
+    try {
+      await dataStore.submitResidentPayment({ billId: selectedBill.value.id, amount: paymentAmount.value, method: paymentMethod.value });
+      showPaymentModal.value = false;
+      layoutRef.value?.toast?.showToast?.('Pembayaran berhasil dikirim untuk verifikasi');
+    } catch (e) {
+      layoutRef.value?.toast?.showToast?.(e.message, 'error');
+    }
   }
 }
 </script>

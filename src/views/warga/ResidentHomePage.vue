@@ -231,23 +231,32 @@ function openPaymentModal(bill) {
   showPaymentModal.value = true;
 }
 
-function submitPayment() {
+async function submitPayment() {
   if (selectedBill.value && paymentAmount.value > 0) {
-    dataStore.submitResidentPayment({
-      billId: selectedBill.value.id,
-      amount: paymentAmount.value,
-      method: paymentMethod.value === 'online' ? 'Online (Simulasi QRIS)' : 
-             paymentMethod.value === 'tunai' ? 'Tunai' : 'Transfer'
-    });
-    showPaymentModal.value = false;
-    layoutRef.value?.toast?.showToast?.('Pembayaran berhasil dikirim untuk verifikasi');
+    try {
+      await dataStore.submitResidentPayment({
+        billId: selectedBill.value.id,
+        amount: paymentAmount.value,
+        method: paymentMethod.value === 'online' ? 'Online (Simulasi QRIS)' : 
+               paymentMethod.value === 'tunai' ? 'Tunai' : 'Transfer'
+      });
+      showPaymentModal.value = false;
+      layoutRef.value?.toast?.showToast?.('Pembayaran berhasil dikirim untuk verifikasi');
+    } catch (e) {
+      layoutRef.value?.toast?.showToast?.(e.message, 'error');
+    }
   }
 }
 
-function sendInvite() {
-  showInviteModal.value = false;
-  layoutRef.value?.toast?.showToast?.('Undangan berhasil dikirim ke ' + inviteEmail.value);
-  inviteEmail.value = '';
-  inviteName.value = '';
+async function sendInvite() {
+  try {
+    await dataStore.inviteMember({ name: inviteName.value, email: inviteEmail.value });
+    showInviteModal.value = false;
+    layoutRef.value?.toast?.showToast?.('Undangan dicatat untuk ' + inviteEmail.value);
+    inviteEmail.value = '';
+    inviteName.value = '';
+  } catch (e) {
+    layoutRef.value?.toast?.showToast?.(e.message, 'error');
+  }
 }
 </script>

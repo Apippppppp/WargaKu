@@ -25,7 +25,7 @@
                 v-model.trim="identifier"
                 type="text"
                 autocomplete="username"
-                placeholder="nama@wargaku.id atau username"
+                placeholder="nama@demo.id atau username"
                 class="w-full px-3 py-2.5 rounded-xl border border-[var(--line)] bg-white text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--blue)] focus:ring-2 focus:ring-[var(--blue)]/20"
               />
             </div>
@@ -136,7 +136,7 @@ function fill(user) {
   error.value = '';
 }
 
-function submit() {
+async function submit() {
   error.value = '';
   if (!identifier.value || !password.value) {
     error.value = 'Email/username dan kata sandi wajib diisi.';
@@ -144,15 +144,14 @@ function submit() {
   }
 
   loading.value = true;
-  const user = authStore.login(identifier.value, password.value);
-  loading.value = false;
-
-  if (!user) {
-    error.value = 'Email/username atau kata sandi salah.';
+  try {
+    const user = await authStore.login(identifier.value, password.value);
+    router.push(authStore.getDashboardPath(user.role));
+  } catch (e) {
+    error.value = e.message;
     password.value = '';
-    return;
+  } finally {
+    loading.value = false;
   }
-
-  router.push(authStore.getDashboardPath(user.role));
 }
 </script>

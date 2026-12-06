@@ -47,18 +47,21 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
+import { useDataStore } from '@/stores/data';
 import DashboardLayout from '@/components/layout/DashboardLayout.vue';
 
+const dataStore = useDataStore();
 const layoutRef = ref(null);
-const config = ref({
-  platformName: 'WargaKu',
-  contactEmail: 'admin@wargaku.id',
-  simulatedMode: true,
-  adminFee: 0,
-});
+const config = ref({ platformName: '', contactEmail: '', simulatedMode: true, adminFee: 0 });
+watch(() => dataStore.platformConfig, (v) => { config.value = { ...v }; }, { immediate: true });
 
-function saveConfig() {
-  layoutRef.value?.toast?.showToast?.('Konfigurasi disimpan');
+async function saveConfig() {
+  try {
+    await dataStore.savePlatformConfig(config.value);
+    layoutRef.value?.toast?.showToast?.('Konfigurasi disimpan');
+  } catch (e) {
+    layoutRef.value?.toast?.showToast?.(e.message, 'error');
+  }
 }
 </script>

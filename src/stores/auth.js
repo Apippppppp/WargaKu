@@ -1,86 +1,23 @@
 import { defineStore } from 'pinia';
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
+import { api } from '@/lib/api';
 
 export const useAuthStore = defineStore('auth', () => {
-  // Available demo user profiles
+  // Akun DEMO: hanya untuk tombol "Akun demo" di halaman login dan pengalih peran saat presentasi.
+  // Isinya mengikuti data contoh di wargaku_database.sql. Verifikasi sandi tetap dilakukan server (Laravel).
   const users = [
-    {
-      id: 'usr_1',
-      name: 'Budi Santoso',
-      email: 'budi@wargaku.id',
-      username: 'budi',
-      password: 'warga123',
-      role: 'RESIDENT_HEAD', // Kepala Keluarga
-      roleLabel: 'Kepala Keluarga',
-      houseNo: 'B-14',
-      rt: '03',
-      rw: '07',
-      permissions: ['VIEW_BILLS', 'PAY_BILLS', 'INVITE_MEMBERS'],
-    },
-    {
-      id: 'usr_2',
-      name: 'Siti Aminah',
-      email: 'siti@wargaku.id',
-      username: 'siti',
-      password: 'warga456',
-      role: 'RESIDENT_MEMBER', // Anggota Keluarga (no pay permission demo option)
-      roleLabel: 'Anggota Keluarga',
-      houseNo: 'B-14',
-      rt: '03',
-      rw: '07',
-      permissions: ['VIEW_BILLS'],
-    },
-    {
-      id: 'usr_3',
-      name: 'Pak Hendra (Bendahara)',
-      email: 'hendra@wargaku.id',
-      username: 'hendra',
-      password: 'bendahara123',
-      role: 'TREASURER', // Bendahara
-      roleLabel: 'Bendahara RT 03',
-      rt: '03',
-      rw: '07',
-      permissions: ['VERIFY_PAYMENTS', 'VIEW_REPORTS', 'MANAGE_FEES'],
-    },
-    {
-      id: 'usr_4',
-      name: 'Pak Bambang (Ketua RT 03)',
-      email: 'bambang@wargaku.id',
-      username: 'bambang',
-      password: 'ketuart123',
-      role: 'RT_ADMIN', // Admin RT
-      roleLabel: 'Ketua RT 03',
-      rt: '03',
-      rw: '07',
-      permissions: ['MANAGE_HOUSEHOLDS', 'GENERATE_BILLS', 'MANAGE_ANNOUNCEMENTS', 'VIEW_REPORTS'],
-    },
-    {
-      id: 'usr_5',
-      name: 'Pak Gunawan (Ketua RW 07)',
-      email: 'gunawan@wargaku.id',
-      username: 'gunawan',
-      password: 'ketuarw123',
-      role: 'RW_ADMIN', // Admin RW
-      roleLabel: 'Ketua RW 07',
-      rt: 'Semua',
-      rw: '07',
-      permissions: ['MANAGE_HOUSEHOLDS', 'GENERATE_BILLS', 'MANAGE_ANNOUNCEMENTS', 'VIEW_REPORTS', 'VIEW_RW_RECAP'],
-    },
-    {
-      id: 'usr_6',
-      name: 'Super Admin Platform',
-      email: 'admin@wargaku.id',
-      username: 'admin',
-      password: 'admin123',
-      role: 'PLATFORM_ADMIN', // Platform Admin
-      roleLabel: 'Platform Administrator',
-      permissions: ['VERIFY_ENV', 'CONFIG_PLATFORM', 'VIEW_AUDIT_LOGS'],
-    },
+    { id: 1, name: 'Budi Santoso', email: 'budi@demo.id', password: 'demo123', role: 'RESIDENT_HEAD', roleLabel: 'Kepala Keluarga' },
+    { id: 2, name: 'Siti Aminah', email: 'siti@demo.id', password: 'demo123', role: 'RESIDENT_MEMBER', roleLabel: 'Anggota Keluarga' },
+    { id: 3, name: 'Pak Hendra', email: 'hendra@demo.id', password: 'demo123', role: 'TREASURER', roleLabel: 'Bendahara RT 03' },
+    { id: 4, name: 'Pak Bambang', email: 'bambang@demo.id', password: 'demo123', role: 'RT_ADMIN', roleLabel: 'Ketua RT 03' },
+    { id: 5, name: 'Pak Gunawan', email: 'gunawan@demo.id', password: 'demo123', role: 'RW_ADMIN', roleLabel: 'Ketua RW 07' },
+    { id: 6, name: 'Super Admin', email: 'super@wargaku.id', password: 'admin123', role: 'PLATFORM_ADMIN', roleLabel: 'Platform Administrator' },
   ];
 
   const currentUser = ref(null);
+  const ready = ref(false);
 
-  const getDashboardPath = (role = currentUser.value.role) => {
+  const getDashboardPath = (role = currentUser.value?.role) => {
     switch (role) {
       case 'PLATFORM_ADMIN':
         return '/platform';
@@ -96,37 +33,41 @@ export const useAuthStore = defineStore('auth', () => {
     }
   };
 
-  function switchUserRole(userId) {
-    const found = users.find((u) => u.id === userId);
-    if (found) {
-      currentUser.value = found;
+  /** Pulihkan sesi dari server (cookie Laravel) saat halaman dibuka/di-refresh. */
+  async function init() {
+    if (ready.value) return;
+    try {
+      currentUser.value = await api.get('/me');
+    } catch {
+      currentUser.value = null;
+    }
+    ready.value = true;
+  }
+
+  async function login(identifier, password) {
+    const user = await api.post('/login', { identifier: String(identifier ?? '').trim(), password });
+    currentUser.value = user;
+    return user;
+  }
+
+  async function logout() {
+    try {
+      await api.post('/logout');
+    } finally {
+      currentUser.value = null;
     }
   }
 
-  // Demo auth: credentials live in the client bundle. Real auth must verify server-side.
-  function login(identifier, password) {
-    const id = String(identifier ?? '').trim().toLowerCase();
-    const found = users.find((u) => u.email.toLowerCase() === id || u.username === id);
-    if (!found || found.password !== password) return null;
-    currentUser.value = found;
-    return found;
-  }
-
-  function logout() {
-    currentUser.value = null;
+  /** Pengalih peran demo: login ulang sebagai akun demo lain. */
+  async function switchUserRole(userId) {
+    const demo = users.find((u) => u.id === userId);
+    if (!demo) return null;
+    return login(demo.email, demo.password);
   }
 
   function hasPermission(permission) {
     return currentUser.value?.permissions?.includes(permission) ?? false;
   }
 
-  return {
-    users,
-    currentUser,
-    getDashboardPath,
-    switchUserRole,
-    login,
-    logout,
-    hasPermission,
-  };
+  return { users, currentUser, ready, getDashboardPath, init, login, logout, switchUserRole, hasPermission };
 });

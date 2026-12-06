@@ -21,12 +21,7 @@ import StatusChip from '@/components/common/StatusChip.vue';
 
 const dataStore = useDataStore();
 
-const activeEnvs = computed(() => [
-  { id: 'env_1', name: 'RT 03 / RW 07', type: 'RT', totalHouses: 48, status: 'VERIFIED', registeredDate: '28 Okt 2024' },
-  { id: 'env_2', name: 'RW 07', type: 'RW', totalHouses: 180, status: 'VERIFIED', registeredDate: '15 Jan 2024' },
-  { id: 'env_3', name: 'RT 01 / RW 07', type: 'RT', totalHouses: 42, status: 'VERIFIED', registeredDate: '01 Mar 2024' },
-  { id: 'env_4', name: 'RT 02 / RW 07', type: 'RT', totalHouses: 38, status: 'VERIFIED', registeredDate: '10 Apr 2024' },
-]);
+const activeEnvs = computed(() => dataStore.activeEnvs);
 
 const columns = [
   { key: 'name', label: 'Nama Lingkungan' },
